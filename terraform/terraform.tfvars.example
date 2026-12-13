@@ -1,0 +1,16 @@
+environment                = "prod"
+location                   = "eastus2"
+resource_group_name        = "rg-aks-enterprise-prod"
+aks_cluster_name           = "aks-enterprise-prod-01"
+kubernetes_version         = "1.30.3"
+acr_name                   = "acrenterpriseprod001"
+system_node_vm_size        = "Standard_D4s_v5"
+user_node_vm_size          = "Standard_D8s_v5"
+aks_admin_group_object_ids = ["00000000-0000-0000-0000-000000000000"]
+
+tags = {
+  Platform   = "AKS-Enterprise"
+  ManagedBy  = "Terraform"
+  Owner      = "Kishan-Maurya"
+  CostCenter = "CC-4100"
+}

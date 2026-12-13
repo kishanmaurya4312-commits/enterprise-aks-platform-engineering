@@ -1,0 +1,41 @@
+apiVersion: velero.io/v1
+kind: BackupStorageLocation
+metadata:
+  name: azure-aks-bsl
+  namespace: velero
+spec:
+  provider: azure
+  objectStorage:
+    bucket: velero-aks-backups
+  config:
+    resourceGroup: rg-aks-enterprise-prod
+    storageAccount: stveleroaksprod001
+    useAAD: "true"
+---
+apiVersion: velero.io/v1
+kind: VolumeSnapshotLocation
+metadata:
+  name: azure-aks-vsl
+  namespace: velero
+spec:
+  provider: azure
+  config:
+    resourceGroup: rg-aks-enterprise-prod
+    incremental: "true"
+---
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: daily-prod-namespaces-backup
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"
+  template:
+    includedNamespaces:
+      - payments-prod
+      - ingress-nginx
+    snapshotVolumes: true
+    ttl: 720h0m0s
+    storageLocation: azure-aks-bsl
+    volumeSnapshotLocations:
+      - azure-aks-vsl

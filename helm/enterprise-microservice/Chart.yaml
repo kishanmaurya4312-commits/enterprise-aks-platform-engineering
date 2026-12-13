@@ -1,0 +1,9 @@
+apiVersion: v2
+name: enterprise-microservice
+description: Production-hardened Helm chart for enterprise microservices on AKS with HPA, Pod Security, and AGIC/NGINX Ingress.
+type: application
+version: 1.2.0
+appVersion: "1.4.2"
+maintainers:
+  - name: Kishan Maurya
+    email: Kishan.maurya4312@gmail.com

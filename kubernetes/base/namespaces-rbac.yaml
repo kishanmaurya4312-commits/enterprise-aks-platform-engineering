@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments-prod
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+    environment: prod
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payments-api-sa
+  namespace: payments-prod
+  annotations:
+    azure.workload.identity/client-id: "00000000-0000-0000-0000-000000000000"
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: payments-readonly-role
+  namespace: payments-prod
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps", "pods"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: payments-readonly-binding
+  namespace: payments-prod
+subjects:
+  - kind: ServiceAccount
+    name: payments-api-sa
+    namespace: payments-prod
+roleRef:
+  kind: Role
+  name: payments-readonly-role
+  apiGroup: rbac.authorization.k8s.io
